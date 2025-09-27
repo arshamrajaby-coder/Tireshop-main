@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    weblog
+{% endblock %}
+
+{% block content %}
+
+     <section id="blog">
+        <div class="container">
+            <div class="align-items-center text-center justify-content-center">
+              <h3>فروشگاه رینگ و لاستیک قندچی</h3>
+            <img src="{% static 'images/Store/weblog.jpg' %}" alt="وبلاگ" class="blog-image">
+            </div>
+            <div class="blog-content">
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vero fugiat
+                magnam, ad tempora ut, qui cum eum, aliquam omnis magni architecto natus
+                 necessitatibus ducimus. Accusamus porro sequi voluptates consequatur qui.</p>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio pariatur sunt mollitia.
+                 Fugit corporis natus ad eos asperiores vero, consequatur labore aut veniam minima quam
+                 assumenda laborum, qui sed magnam.</p>
+            </div>
+        </div>
+     </section>
+{% endblock %}

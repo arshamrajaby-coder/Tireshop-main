@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    brand
+{% endblock %}
+
+{% block content %}
+    <section class="features-section">
+      <h4 class="features-name">برخی از برند های ما</h4>
+        <div class="container">
+          <div class="feature-box">
+            <img src="{% static 'images/tire/نکسن-برند-r3gwwolzdd23kdd1ysa13w5xoj532pisp73mkkc1pc.jpg' %}" alt="">
+          </div>
+          <div class="feature-box">
+            <img src="{% static 'images/tire/Falken-Logo.jpg' %}" alt="">
+          </div>
+          <div class="feature-box">
+            <img src="{% static 'images/tire/michelin-logo-1.jpg' %}" alt="">
+          </div>
+          <div class="feature-box">
+            <img src="{% static 'images/tire/Screenshot_20250818_115027_Chrome.jpg' %}" alt="">
+          </div>
+          <div class="feature-box">
+            <img src="{% static 'images/tire/Screenshot_20250818_115033_Chrome.jpg' %}" alt="">
+          </div>
+          <div class="feature-box">
+            <img src="{% static 'images/tire/Screenshot_20250818_115038_Chrome.jpg' %}" alt="">
+          </div>
+        </div>
+    </section>
+{% endblock %}

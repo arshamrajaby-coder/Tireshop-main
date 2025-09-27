@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    favorite
+{% endblock %}
+
+{% block content %}
+<section class="my-5">
+    <div class="container-fluid py-5">
+        <div class="row flex-row">
+            <h3 class="favorite-title">ذخیره شده ها</h3>
+            <div class="row g-4 favorite-card">
+                {% for fav in favorites %}
+                <div class="col-6 col-lg-3">
+                    <div class="single-product border shadow  rounded bg-white  py-2 card-hov " >
+                          <div class="part-1" style="background: url('{{ fav.tire.image.url }}') no-repeat center; background-size: cover; transition: all 0.3s;">
+                            <ul>
+                                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                                </svg></a></li>
+                                <li>
+                                    <form method="post" action="{% url 'remove_from_favorites' fav.tire.id %}">
+                                        {% csrf_token %}
+                                        <button href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                          <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                          <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                        </svg></button>
+                                    </form>
+                                </li>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#imageModal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-angle-expand" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707"/>
+                                </svg></a></li>
+                              </ul>
+                          </div>
+                          <div class="part-2">
+                                <h5 class="product-title text-center">{{ fav.tire }}</h5>
+                                <h5 class="product-price text-center">{{ fav.tire.price }}</h5>
+                          </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+     </div>
+ </section>
+    <br><br>
+{% endblock %}

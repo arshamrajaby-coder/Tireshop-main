@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    register
+{% endblock %}
+
+{% block content %}
+     <section id="register" >
+        <div class="container py-5 align-items-center text-center justify-content-center registerr">
+          <form class="register-form" method="post">
+              {% csrf_token %}
+            <p class="title"> ثبت نام در حساب کاربری</p>
+                <div class="flex">
+                <label>
+                    <input class="input" type="text" name="firstname" value="{{ form.first_name.value }}">
+                    <span>نام</span>
+                </label>
+                <label>
+                    <input class="input" type="text" name="lastname" value="{{ form.last_name.value }}">
+                    <span>نام خانوادگی</span>
+                </label>
+
+            </div>
+            <label>
+                <input class="input" name="phone" value="{{ form.phone.value }}">
+                <span>شماره تلفن</span>
+            </label>
+            <label>
+              <input class="input" type="text" name="adress" required>
+              <span> آدرس</span>
+          </label>
+            <label>
+                <input class="input" type="password" name="password" required>
+                <span>رمز عبور</span>
+            </label>
+              <label>
+                <input class="input" type="password" name="password2" required>
+                <span>تکرار رمز عبور</span>
+            </label>
+            <div class="col d-flex justify-content-center">
+              <div class="form-check text-center">
+                <input class="form-check-input" type="checkbox" value="" id="terms" checked>
+                <h5 class="form-check-h5" for="form2Example31"> من را به خاطر بسپار </h5>
+              </div>
+            </div>
+            <button class="log-btn" type="submit">ثبت نام</button>
+            <p class="signin">قبلا ثبت نام کردید؟<a href="{% url 'accounts:login' %}">ورود</a> </p>
+          </form>
+            {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+     </section>
+{% endblock %}

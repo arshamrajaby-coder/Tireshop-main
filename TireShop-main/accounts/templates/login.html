@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    login
+{% endblock %}
+
+{% block content %}
+     <section id="login">
+      <div class="container py-5 col-md-12 align-items-center text-center justify-content-center loginn">
+        <form class="login-form" method="post" novalidate>
+            {% csrf_token %}
+          <p class="title"> ورود به حساب کاربری</p>
+          <label>
+              <input class="input" type="text" name="phone" value="{{ form.phone.value }}">
+              <span>شماره تلفن</span>
+          </label>
+          <label>
+              <input class="input" type="password" name="password" required>
+              <span>رمز عبور</span>
+          </label>
+          <div class="col d-flex justify-content-center">
+          <div class="form-check text-center">
+              <input class="form-check-input" type="checkbox" value="" id="form2Example31" checked/>
+              <h5 class="form-check-h5" for="form2Example31"> من را به خاطر بسپار </h5>
+            </div>
+          </div>
+          <button class="log-btn"> ورود</button>
+          <p class="signin">هنوز ثبت نام کردید؟<a href="{% url 'accounts:register' %}">ثبت نام</a> </p>
+        </form>
+          {% if form.errors %}
+          <div class="error">
+              <P>اطلاعات به درستی وارد نشده اند</P>
+          </div>
+          {% endif %}
+      </div>
+   </section>
+{% endblock %}

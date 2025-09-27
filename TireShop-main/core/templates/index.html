@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    home
+{% endblock %}
+
+{% block content %}
+    <!-- header -->
+    <section>
+        <div class="header align-items-center align-content-center">
+          <video autoplay loop muted class="background-video">
+            <source src="{% static 'images/web-video.mp4' %}" type="video/mp4">
+          </video>
+           <div class="container">
+            <div class="row">
+              <div class="col-lg-5 col-12">
+                <div class="content">
+                  <h2 class="px-5 pt-5 pb-4 fs-1  text-white">تایر، رینگ، ترمز و سیستم تعلیق با بالاترین کیفیت ,<br> ارسال سریع و رایگان!</h2>
+                  <p class=" pb-5 px-5 text-white">محصولات جدید هر روز اضافه می‌شوند — برای جدیدترین تایرها، رینگ‌ها و موارد دیگر با ما همراه باشید.</p>
+                </div>
+              </div>
+            </div>
+           </div>
+        </div>
+    </section>
+
+
+    <!-- about -->
+    <section id="about" class="my-5 pt-5 bg-white">
+      <div class="container-fluid border-top ">
+      <div class="container   pb-5 px-5  ">
+            <div class="row  justify-content-center border-top-2  ">
+
+
+              <div class="col-lg-3 col-md-6 d-flex border">
+                <div class="p-4 w-100 d-flex flex-column align-items-center justify-content-between text-center h-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-truck mt-3" viewBox="0 0 16 16">
+                    <path
+                      d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+                  </svg>
+                  <h5 class="mt-4">تحویل به سراسر کشور</h5>
+                  <p class="mt-2 mb-0">ما ارسال استاندارد رایگان ۲ تا ۴ روزه را برای تمامی سفارش‌ها به تمام استان های ایران ارائه می‌دهیم.</p>
+                </div>
+              </div>
+
+
+              <div class="col-lg-3 col-md-6 d-flex border">
+                <div class="p-4 w-100 d-flex flex-column align-items-center justify-content-between text-center h-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-credit-card mt-3" viewBox="0 0 16 16">
+                    <path
+                      d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" />
+                    <path
+                      d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+                  </svg>
+                  <h5 class="mt-4">پرداخت آسان</h5>
+                  <p class="mt-2 mb-0">با درگاه پرداخت آنلاین، هم‌اکنون از پرداخت آسان لذت ببرید و در آینده با انعطاف‌پذیری پرداخت کنید. تنها با چند کلیک، تراکنش‌های خود را به‌راحتی مدیریت کنید.</p>
+                </div>
+              </div>
+
+
+              <div class="col-lg-3 col-md-6 d-flex border">
+                <div class="p-4 w-100 d-flex flex-column align-items-center justify-content-between text-center h-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                    class="bi bi-shield-shaded mt-3" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                      d="M8 14.933a1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" />
+                  </svg>
+                  <h5 class="mt-4">با اطمینان خرید کنید</h5>
+                  <p class="mt-2 mb-0">با اطمینان خرید کنید؛ زیرا اطلاعات شخصی شما محفوظ است و خریدهایتان تحت پشتیبانی تیم پشتیبانی مشتریان ما قرار دارد.</p>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6 d-flex border">
+                <div class="p-4 w-100 d-flex flex-column align-items-center justify-content-between text-center h-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                  class="bi bi-headset mt-3" viewBox="0 0 16 16">
+                  <path
+                  d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a2.5 2.5 0 0 1-2.5 2.5H9.366a1 1 0 0 1-.866.5h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 .866.5H11.5A1.5 1.5 0 0 0 13 12h-1a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1V6a5 5 0 0 0-5-5" />
+                </svg>
+                <h5 class="mt-4">پشتیبانی مشتریان</h5>
+                <p class="mt-2 mb-0">ما متعهد به ارائه پشتیبانی استثنایی به مشتریان هستیم تا اطمینان حاصل کنیم که سوالات و نگرانی‌های شما به‌موقع و کامل پاسخ داده می‌شوند.</p>
+              </div>
+            </div>
+
+          </div>
+      </div>
+      </div>
+
+      <div class="container my-5">
+        <div class="row align-items-center justify-content-center pb-5">
+            <div class="col-12">
+              <h3 class="text-center">به فروشگاه رینگ و لاستیک  قندچی خوش آمدید -ارسال رایگان برای تمامی تایرها و رینگ‌ها!</h3>
+              <p class="text-center">
+                برندهای برتر مانند <strong>Toyo Tires، Michelin، Nitto Tires، Kumho</strong> و <strong>Nexen</strong> را با بهترین قیمت از ما تهیه کنید.
+              </p>
+
+              <p class="text-center">
+                ما یک فروشگاه خانوادگی با بیش از <strong>۲۰ سال سابقه</strong> در زمینه فروش تایر، رینگ، لاستیک و لوازم جانبی خودرو هستیم، مستقر در
+                <strong>مشهد – خیابان ملک‌الشعرا بهار – نبش ملک‌الشعرا ۱۳ – چهارراه بیسیم</strong>.
+                هدف ما ارائه محصولات باکیفیت، قیمت‌های رقابتی و خدماتی دوستانه و تخصصی برای مشتریان عزیز است.
+              </p>
+
+              <p class="text-center">
+                تایرها نقش کلیدی در ایمنی، عملکرد و راحتی رانندگی دارند. به همین دلیل، در فروشگاه قندچی تنها برندهای معتبر و تاییدشده را ارائه می‌دهیم که همراه با خدمات گارانتی و پشتیبانی کامل عرضه می‌شوند.
+              </p>
+
+              <p class="text-center">
+                با جستجوی آسان بر اساس <em>مدل خودرو، سال تولید، سایز رینگ و نوع تایر</em>، سریع و راحت محصول مورد نظر خود را بیابید.
+                همچنین با گزینه‌های پرداخت آسان و امکان بازگشت بی‌دردسر، خریدی مطمئن را تجربه کنید.
+              </p>
+
+              <ul class="list-unstyled d-flex flex-column align-items-center justify-content-center">
+                <li><a class="text-black text-decoration-none" href="https://neshan.org/maps/place/36.296992,59.605575" target="_blank">📍 آدرس: مشهد – خیابان ملک‌الشعرا بهار – نبش ملک‌الشعرا ۱۳ – چهارراه بیسیم</a></li>
+                <li>📞 تلفن ثابت: <a href="tel:05138524031" class="text-black text-decoration-none"> ۳۸۵۲۴۰۳۱ - ۰۵۱ </a> |  <a href="tel:05138541833" class="text-black text-decoration-none"> ۳۸۵۴۱۸۳۳ -۰۵۱</a></li>
+                <li>📱 تلفن همراه: <a href="tel:09151150619" class="text-black text-decoration-none">۰۹۱۵۱۱۵۰۶۱۹</a></li>
+              </ul>
+
+
+            </div>
+            <div class="col-12 align-items-center d-flex justify-content-center">
+
+                <img src="{% static 'images/Store/۱-7-1.jpg' %}" class="img-fluid" alt="فروشگاه-لاستیک-قندچی.">
+
+
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section id="shop" class="my-5 ">
+      <div class="container">
+          <!-- shop -->
+
+        <div class="row  w-25 pb-2 border-b-blue">
+          <h3 class="text-blue ">تازه ترین محصولات</h3>
+        </div>
+      </div>
+      <div class="container py-5">
+        <div class="row  justify-content-center g-5 align-items-center ">
+           {% for tire in tires %}
+            <div class="col-6 col-lg-3">
+                <div  class="single-product border shadow  rounded bg-white  py-2 card-hov " >
+                    <div class="part-1" style="background: url('{{ tire.image.url }}') no-repeat center; background-size: cover; transition: all 0.3s;">
+                        <ul>
+                            <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                                </svg></a>
+                            </li>
+                            <li>
+                                <form method="post" action="{% url 'add_to_favorites' tire.id %}">
+                                    {% csrf_token %}
+                                    <button href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                        <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+                                    </svg></button>
+                                </form>
+                            </li>
+                            <li><a href="#"data-bs-toggle="modal" data-bs-target="#imageModal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-angle-expand" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707"/>
+                                 </svg></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="part-2">
+                        <h5 class="product-title text-center">{{ tire.brand.name }} {{ tire.group.group_name }}
+                        {{ tire.size.size_name }}</h5>
+                        {% if tire.discount > 0 %}
+                        <h6 class="product-old-price">${{ tire.price }}</h6>
+                        <h6 class="product-price">${{ tire.total_price }}</h6>
+                        {% else %}
+                        <h6 class="product-price">${{ tire.price }}</h6>
+                        {% endif %}
+                   </div>
+                 </div>
+                </div>
+                <div class="modal fade" id="imageModal-{{ tire.id }}" tabindex="-1">
+                 <div class="modal-dialog modal-dialog-centered">
+                   <div class="modal-content bg-light">
+                     <button type="button" class="btn-close ms-0" data-bs-dismiss="modal"></button>
+                     <div class="modal-body text-center">
+                       <img id="modalImage" src="{{ tire.image.url }}" alt="محصول" class="img-fluid rounded" />
+                     </div>
+                   </div>
+                 </div>
+                </div>
+            </div>
+            {% endfor %}
+        <a class="btnn my-5" href="{% url 'products:products' %}">همه محصولات </a>
+       </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class="mt-5">
+      <div class="container bg-white rounded py-5 px-5 shadow">
+        <div class="row ">
+          <h3 class="ms-5">
+            درخواست مشاوره
+          </h3>
+          <p class="mx-5 mt-4">
+                    اگر برای انتخاب بهترین تایر، رینگ یا سایر محصولات خودرویی نیاز به راهنمایی دارید، کارشناسان مجرب ما آماده پاسخگویی به سوالات شما هستند.
+        کافیست فرم زیر را پر کنید یا با ما تماس بگیرید تا مشاوره‌ای کامل، دقیق و متناسب با نیاز خودروی شما دریافت کنید.
+          </p>
+        </div>
+        <div class="row my-5">
+          <div class="col-2"></div>
+          <div class="col-8">
+            <form action="{% url 'consultation_send' %}" method="post">
+                {% csrf_token %}
+                <div class="inputGroup">
+                    <input type="text" name="full_name" required="" autocomplete="off">
+                    <label for="name">نام و نام خانوادگی</label>
+                </div>
+                <div class="d-flex justify-content-evenly ">
+                    <div class="inputGroup w-50 mx-1">
+                      <input type="text" name="phone_number" required="" autocomplete="off">
+                      <label for="name">شماره تماس</label>
+                    </div>
+                    <div class="inputGroup mx-1 w-50">
+                      <input type="text" name="type_of_car" required="" autocomplete="off">
+                      <label for="name">مدل ماشین</label>
+                    </div>
+                </div>
+                <div class="inputGroup">
+                    <textarea type="text" name="description" rows="5" required="" autocomplete="off"></textarea>
+                    <label for="name">توضیحات</label>
+                </div>
+                <button class="button mt-5">ثبت درخواست</button>
+            </form>
+
+          </div>
+          <div class="col-2"></div>
+        </div>
+
+      </div>
+    </section>
+{% endblock %}

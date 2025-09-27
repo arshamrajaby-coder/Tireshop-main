@@ -1,0 +1,102 @@
+  {% extends "base.html" %}
+{% load static %}
+{% block title %}
+    cart
+{% endblock %}
+
+{% block content %}
+   <section id="cart-section">
+      <div class="container my-5">
+            <h3 class="mb-4">سبد خرید <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg></h3>
+            <div class="row">
+                <div class="col-lg-8">
+                    {% for item in cart_items %}
+                    <div class="card mb-3 shadow-sm">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-3 col-md-2 d-flex justify-content-center align-content-center">
+                                <img src="{{ item.product.image.url }}" class="img-fluid rounded-start"
+                                style="max-width: 145px; max-height: 145px;"  alt="محصول">
+                            </div>
+                            <div class="col-9 col-md-10">
+                                <div class="card-body py-2 px-2">
+                                    <p class="card-title mb-1 fw-bold"> محصول : "{{ item.product.brand.name }}"</p>
+                                    <br>
+                                    <p class="card-text mb-1">توضیحات : " {{ tire.group.group_name }} -
+                                    {{ tire.size.size_name }}"</p>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <a href="{% url 'cart_update_quantity' item.product.id 'decrease' %}" class="btn-sm change">-</a>
+                                        <span>{{ item.quantity}}</span>
+                                        <a href="{% url 'cart_update_quantity' item.product.id 'increase' %}" class="btn-sm change">+</a>
+                                    </div>
+                                    <div class="d-flex flex-row align-items-center justify-content-between">
+                                        <p class="card-title">قیمت : "{{ item.product.total_price }}" تومان</p>
+                                    </div>
+                                    <br>
+                                    <a href="{% url 'cart_remove' item.product.id %}" class="btn-sm cartrbtn">حذف</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <P>سبد خرید شما خالی است</P>
+                {% endfor %}
+                <div class="col-lg-4">
+                    <div class="d-flex p-3 justify-content-between align-items-center mt-4 flex-warp shadow-sm sticky-top" style="top: 80px;">
+                        <h5 class="mb-3">مجموع پرداختی :</h5>
+                        <h6 class="mb-3">"{{ all_price }}" تومان</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+  </section>
+
+  <section id="order">
+    <div class="container">
+      <h2 class="mb-4 text-center">سفارش‌های من</h2>
+      {% if orders %}
+        {% for order in orders %}
+          <div class="card mb-4 shadow-sm order-card">
+              <div class="card-header text-white">
+                  سفارش #{{ order.id }} — وضعیت:
+                  <span class="badge">{{ order.get_status_display }}</span>
+              </div>
+              <div class="card-body">
+                  <h5 class="mb-3"> : اطلاعات خریدار</h5>
+                  <ul>
+                      <li><b>نام:</b>  {{ order.first_name }} {{ order.last_name }}</li>
+                      <li><b>شماره تماس:</b>  {{ order.phone }}</li>
+                      <li><b>آدرس:</b>  {{ order.address }}</li>
+                      <li><b>تاریخ سفارش:</b>  {{ order.created_at|date:"Y/m/d H:i" }}</li>
+                  </ul>
+
+                  <h5 class="mt-4"> سفارش ها</h5>
+                  <table class="table table-bordered table-hover text-center">
+                      <thead class="table-light">
+                          <tr>
+                              <th>نام محصول</th>
+                              <th>تعداد</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          {% for item in order.items.all %}
+                              <tr>
+                                  <td>{{ item.product }}</td>
+                                  <td>{{ item.quantity }}</td>
+                              </tr>
+                          {% endfor %}
+                      </tbody>
+                  </table>
+              </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="alert alert-warning text-center">
+          محصولی خریداری نشده‌
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
